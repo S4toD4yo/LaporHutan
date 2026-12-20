@@ -43,6 +43,8 @@ class Geocoder
         try {
             $response = Http::withUserAgent(config('services.nominatim.user_agent'))
                 ->timeout(8)
+                // Satu kali coba ulang: penolakan Nominatim sering cuma sesaat (rate limit / jaringan seluler).
+                ->retry(2, 1000, throw: false)
                 ->get(config('services.nominatim.url').'/reverse', [
                     'format' => 'jsonv2',
                     'lat' => $latitude,
@@ -59,6 +61,8 @@ class Geocoder
 
         $data = $response->json();
         if (! $response->successful() || ! is_array($data) || isset($data['error'])) {
+            Log::warning('Geocoding ditolak: HTTP '.$response->status().' '.Str::limit($response->body(), 200));
+
             return null;
         }
 

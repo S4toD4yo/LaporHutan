@@ -31,7 +31,8 @@ return [
     // Reverse geocoding untuk lokasi laporan (lihat App\Services\Geocoder)
     'nominatim' => [
         'url' => env('NOMINATIM_URL', 'https://nominatim.openstreetmap.org'),
-        'user_agent' => env('NOMINATIM_USER_AGENT', env('APP_NAME', 'Laravel').'/1.0'),
+        // Nominatim menolak User-Agent generik (mis. "Laravel/1.0"), jadi sebut nama aplikasi + alamat proyek.
+        'user_agent' => env('NOMINATIM_USER_AGENT', 'LaporHutan/1.0 (+https://github.com/S4toD4yo/LaporHutan)'),
     ],
 
     'slack' => [

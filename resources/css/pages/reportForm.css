@@ -32,6 +32,23 @@
     transition: width 0.3s ease;
 }
 
+/* Pesan error umum di atas form (misal batas kirim laporan tercapai) */
+.form-alert {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 16px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgb(209 31 125 / 0.08);
+    color: var(--danger);
+}
+
+.form-alert i {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
 /* ===== Isi form ===== */
 
 .form-content {

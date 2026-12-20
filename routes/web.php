@@ -27,7 +27,9 @@ Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index
 // Harus di atas /laporan/{laporan}, kalau tidak "buat" dianggap kode laporan.
 Route::middleware('auth')->group(function () {
     Route::get('/laporan/buat', [LaporanController::class, 'create'])->name('laporan.create');
-    Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
+    Route::post('/laporan', [LaporanController::class, 'store'])
+        ->middleware('throttle:kirim-laporan') // 5/menit & 20/hari per akun, lihat AppServiceProvider
+        ->name('laporan.store');
     Route::get('/laporan/{laporan}/terkirim', [LaporanController::class, 'terkirim'])->name('laporan.terkirim');
 
     // Koordinat -> alamat untuk form laporan. Dibatasi supaya tidak membanjiri Nominatim.

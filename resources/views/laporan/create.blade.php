@@ -17,7 +17,8 @@
         } => $pesan[0],
     ]);
     // Browser tidak bisa mengisi ulang input file, jadi foto harus dipilih ulang.
-    if ($errors->any() && ! $serverErrors->has('photos')) {
+    // (Kecuali kalau ditolak karena batas kirim; foto belum perlu dipilih ulang sekarang.)
+    if ($errors->any() && ! $serverErrors->has('photos') && ! $errors->has('limit')) {
         $serverErrors['photos'] = 'Pilih ulang foto kejadian.';
     }
 
@@ -59,6 +60,13 @@
             </div>
         </div>
     </header>
+
+    {{-- Ditolak karena batas kirim laporan (5/menit, 20/hari) --}}
+    @error('limit')
+        <p class="sp form-alert" role="alert">
+            <i class="ph ph-warning-circle" aria-hidden="true"></i> {{ $message }}
+        </p>
+    @enderror
 
     <form method="POST" action="{{ route('laporan.store') }}" enctype="multipart/form-data" novalidate @submit="submit($event)">
         @csrf

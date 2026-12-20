@@ -136,3 +136,66 @@ test('endpoint alamat mengembalikan 502 kalau Nominatim gagal', function () {
         ->getJson(route('lokasi.alamat', ['lat' => 1, 'lng' => 1]))
         ->assertStatus(502);
 });
+
+// ---------- Batas kirim laporan (OWASP API4:2023) ----------
+
+test('maksimal 5 laporan per menit per akun, lalu ditolak dengan pesan', function () {
+    fakeNominatim();
+    $user = User::factory()->create();
+
+    foreach (range(1, 5) as $_) {
+        $this->actingAs($user)->post(route('laporan.store'), laporanValid())->assertSessionHasNoErrors();
+    }
+
+    $this->actingAs($user)
+        ->from(route('laporan.create'))
+        ->post(route('laporan.store'), laporanValid())
+        ->assertRedirect(route('laporan.create'))
+        ->assertSessionHasErrors('limit');
+
+    expect(Report::count())->toBe(5);
+
+    // Seperti browser: ikuti redirect, pesan harus tampil di form
+    $this->actingAs($user)
+        ->from(route('laporan.create'))
+        ->followingRedirects()
+        ->post(route('laporan.store'), laporanValid())
+        ->assertSee('Kamu sudah mengirim terlalu banyak laporan')
+        ->assertDontSee('Pilih ulang foto kejadian');
+});
+
+test('batas per menit tidak memblokir akun lain', function () {
+    fakeNominatim();
+    $pengirim = User::factory()->create();
+
+    foreach (range(1, 6) as $_) {
+        $this->actingAs($pengirim)->post(route('laporan.store'), laporanValid());
+    }
+
+    $this->actingAs(User::factory()->create())
+        ->post(route('laporan.store'), laporanValid())
+        ->assertSessionHasNoErrors();
+});
+
+test('maksimal 20 laporan per hari per akun', function () {
+    fakeNominatim();
+    $user = User::factory()->create();
+
+    // 4 gelombang x 5 laporan, tiap gelombang beda menit supaya batas per menit tidak kena
+    foreach (range(1, 4) as $_) {
+        foreach (range(1, 5) as $__) {
+            $this->actingAs($user)->post(route('laporan.store'), laporanValid())->assertSessionHasNoErrors();
+        }
+        $this->travel(2)->minutes();
+    }
+
+    $this->actingAs($user)
+        ->post(route('laporan.store'), laporanValid())
+        ->assertSessionHasErrors('limit');
+
+    expect(Report::count())->toBe(20);
+
+    // Besoknya boleh lagi
+    $this->travel(1)->days();
+    $this->actingAs($user)->post(route('laporan.store'), laporanValid())->assertSessionHasNoErrors();
+});

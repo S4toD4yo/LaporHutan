@@ -5,6 +5,7 @@
 @import "./pages/home.css";
 @import "./pages/reports.css";
 @import "./pages/reportForm.css";
+@import "./pages/auth.css";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -37,6 +38,16 @@ body {
     body {
         padding-bottom: 121px;
     }
+}
+
+/* Halaman fokus (form laporan, masuk/daftar): tanpa bottom nav.
+   Kalau ada bar tombol yang menempel di bawah, sisakan 127px untuknya. */
+body.page-focus {
+    padding-bottom: 0;
+}
+
+body.page-focus:has(.action-bar) {
+    padding-bottom: 127px;
 }
 
 /*

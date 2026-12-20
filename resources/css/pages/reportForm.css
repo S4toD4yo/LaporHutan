@@ -1,0 +1,409 @@
+/* Form laporan (2 langkah) dan halaman "Laporan Terkirim!". Nilai dari Figma (frame Mobile). */
+
+/* ===== Header: langkah & progress ===== */
+
+.form-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-steps-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.form-steps-count {
+    color: var(--primary);
+}
+
+.progress {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #D9D9D9;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 8px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+/* ===== Isi form ===== */
+
+.form-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 16px;
+}
+
+.form-card {
+    border: var(--border);
+}
+
+.form-card-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Judul bagian berubah oranye kalau bagian itu belum lengkap */
+.form-card.is-invalid .form-card-heading h2 {
+    color: var(--accent);
+}
+
+/* --- Foto --- */
+
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    padding: 16px;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+}
+
+.upload-box i {
+    font-size: 32px;
+}
+
+.photo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.photo-thumb,
+.photo-add {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.photo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-remove {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgb(52 52 52 / 0.7);
+    color: var(--background);
+    font-size: 16px;
+}
+
+.photo-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--primary);
+    color: var(--primary);
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.photo-add .ph-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Jenis masalah: 3 kartu di atas, 2 di bawah --- */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+.category-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    grid-column: span 2;
+    text-align: center;
+    cursor: pointer;
+}
+
+.category-tile:nth-child(n + 4) {
+    grid-column: span 3;
+}
+
+.category-tile-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 111px;
+    border: var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.category-tile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    background: var(--category-tint);
+    color: var(--category-color);
+    font-size: 44px;
+}
+
+.category-tile:has(input:checked) .category-tile-box {
+    border-color: var(--primary);
+    background: rgb(21 128 61 / 0.08);
+}
+
+.category-tile:has(input:checked) > .sp {
+    color: var(--primary);
+}
+
+.category-tile:has(input:focus-visible) .category-tile-box {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* --- Peta pemilih lokasi --- */
+
+.map-picker {
+    position: relative;
+    /* Leaflet memakai z-index 400-1000. Tanpa isolate, peta menembus header & bar tombol. */
+    isolation: isolate;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #D9D9D9;
+}
+
+.map-picker-map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Pin tetap di tengah; ujung bawah pin = titik lokasi */
+.map-picker-pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 500;
+    transform: translate(-50%, -100%);
+    color: var(--accent);
+    font-size: 40px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 2px rgb(52 52 52 / 0.4));
+}
+
+.map-picker-gps {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 24px;
+    box-shadow: var(--shadow);
+}
+
+.map-preview {
+    height: 128px;
+}
+
+/* ===== Langkah 2: tinjau ===== */
+
+.review-card {
+    gap: 16px;
+    border: var(--border);
+}
+
+.review-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.review-item .map-picker {
+    align-self: stretch;
+}
+
+.review-label {
+    opacity: 0.75;
+}
+
+.review-text {
+    white-space: pre-line;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-box {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: transparent;
+    font-size: 16px;
+}
+
+.checkbox input:checked + .checkbox-box {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.checkbox input:focus-visible + .checkbox-box {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.checkbox.is-invalid .checkbox-box {
+    border-color: var(--danger);
+}
+
+/* ===== Bar tombol di bawah layar ===== */
+
+.action-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    padding: 24px 16px 44px;
+    background: var(--background);
+    box-shadow: 0 -4px 16px rgb(52 52 52 / 0.16);
+}
+
+.action-bar-row {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+}
+
+.action-bar-small {
+    flex: 0 0 115px;
+}
+
+/* ===== Laporan Terkirim! ===== */
+
+
+.sent {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 143px 16px 44px;
+}
+
+.sent-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    text-align: center;
+}
+
+/* Ikon centang duotone: lingkaran hijau 16% di balik ikon */
+.sent-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 128px;
+    height: 128px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(21 128 61 / 0.2) 48px, transparent 48px);
+    color: var(--primary);
+    font-size: 128px;
+}
+
+.sent-card {
+    gap: 16px;
+    border: var(--border);
+}
+
+.sent-code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.sent-code strong {
+    font-weight: 700;
+}
+
+.sent-stage {
+    color: var(--primary);
+    text-align: center;
+}
+
+.sent-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: auto;
+}
+
+@media (min-width: 768px) {
+    .form-content,
+    .sent {
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .action-bar {
+        justify-content: center;
+    }
+
+    .action-bar > * {
+        max-width: 528px;
+    }
+}

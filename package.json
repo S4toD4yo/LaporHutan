@@ -17,6 +17,8 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "@phosphor-icons/web": "^2.1.2"
+        "@phosphor-icons/web": "^2.1.2",
+        "alpinejs": "^3.17.6",
+        "leaflet": "^1.9.4"
     }
 }

@@ -34,9 +34,18 @@
                 <span>Buat Laporan</span>
             </a>
 
-            <a href="{{ url('/login') }}" class="navbar-button navbar-button-primary">
-                <span>Masuk</span>
-            </a>
+            @auth
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="navbar-button navbar-button-primary">
+                        <span>Keluar</span>
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="navbar-button navbar-button-primary">
+                    <span>Masuk</span>
+                </a>
+            @endauth
 
         </div>
 

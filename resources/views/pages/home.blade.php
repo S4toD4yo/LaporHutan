@@ -4,21 +4,28 @@
     <section class="home-hero">
         {{-- Header mobile: di desktop diganti navbar atas --}}
         <header class="home-header">
-            <a href="{{ url('/') }}" class="logo-white">
-                <span class="logo-white-icon">
-                    {{-- Daun yang sama dengan logo-original.svg --}}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                    </svg>
-                </span>
-                <span class="logo-white-text">LaporHutan</span>
-            </a>
+            <x-logo white />
 
             @auth
-                <span class="avatar avatar-lg" title="{{ auth()->user()->name }}">{{ auth()->user()->initials() }}</span>
+                {{-- Menu akun: tidak ada di Figma, tapi tombol keluar tetap dibutuhkan --}}
+                <div class="account-menu" x-data="{ open: false }" @click.outside="open = false" @keydown.escape="open = false">
+                    <button type="button" class="avatar avatar-button" @click="open = !open" :aria-expanded="open"
+                            aria-label="Menu akun {{ auth()->user()->name }}">
+                        {{ auth()->user()->initials() }}
+                    </button>
+                    <div class="account-menu-panel" x-show="open" x-cloak x-transition.opacity>
+                        <p class="sp"><strong>{{ auth()->user()->name }}</strong></p>
+                        <p class="sp account-menu-email">{{ auth()->user()->email }}</p>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="account-menu-logout sp">
+                                <i class="ph ph-sign-out" aria-hidden="true"></i> Keluar
+                            </button>
+                        </form>
+                    </div>
+                </div>
             @else
-                <a href="{{ url('/login') }}" class="home-signin">
+                <a href="{{ route('login') }}" class="home-signin">
                     <i class="ph ph-sign-in" aria-hidden="true"></i>
                     <span>Masuk</span>
                 </a>

@@ -1,11 +1,37 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\LokasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+// Masuk & daftar: hanya untuk tamu. Percobaan dibatasi untuk mencegah tebak-tebakan kata sandi.
+Route::middleware('guest')->group(function () {
+    Route::get('/masuk', [LoginController::class, 'create'])->name('login');
+    Route::post('/masuk', [LoginController::class, 'store'])->middleware('throttle:6,1');
+    Route::get('/daftar', [RegisterController::class, 'create'])->name('register');
+    Route::post('/daftar', [RegisterController::class, 'store'])->middleware('throttle:6,1');
+});
+
+Route::post('/keluar', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
 Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
-// Route /laporan/buat nanti harus ditulis DI ATAS baris ini, kalau tidak "buat" dianggap kode laporan.
+
+// Buat laporan wajib login (flowchart: Report Page -> User Logged? -> Login/Register).
+// Harus di atas /laporan/{laporan}, kalau tidak "buat" dianggap kode laporan.
+Route::middleware('auth')->group(function () {
+    Route::get('/laporan/buat', [LaporanController::class, 'create'])->name('laporan.create');
+    Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
+    Route::get('/laporan/{laporan}/terkirim', [LaporanController::class, 'terkirim'])->name('laporan.terkirim');
+
+    // Koordinat -> alamat untuk form laporan. Dibatasi supaya tidak membanjiri Nominatim.
+    Route::get('/lokasi/alamat', [LokasiController::class, 'alamat'])
+        ->middleware('throttle:30,1')
+        ->name('lokasi.alamat');
+});
+
 Route::get('/laporan/{laporan}', [LaporanController::class, 'show'])->name('laporan.show');

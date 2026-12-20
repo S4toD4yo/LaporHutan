@@ -17,37 +17,6 @@
     min-height: 45px;
 }
 
-.logo-white {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--background);
-    text-decoration: none;
-}
-
-.logo-white-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: var(--background);
-    color: var(--primary);
-}
-
-.logo-white-icon svg {
-    width: 20px;
-    height: 20px;
-}
-
-.logo-white-text {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.4;
-    letter-spacing: 0.0125em;
-}
-
 .home-signin {
     display: inline-flex;
     align-items: center;

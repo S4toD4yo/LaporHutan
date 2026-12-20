@@ -3,5 +3,12 @@
 import '@phosphor-icons/web/regular';
 import '@phosphor-icons/web/fill';
 
+import Alpine from 'alpinejs';
+import reportForm from './report-form';
+
+Alpine.data('reportForm', reportForm);
+window.Alpine = Alpine;
+Alpine.start();
+
 // Halaman Laporan: geser chip kategori yang aktif ke tengah supaya terlihat.
 document.querySelector('.filter-chip.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });

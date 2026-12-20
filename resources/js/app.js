@@ -5,8 +5,10 @@ import '@phosphor-icons/web/fill';
 
 import Alpine from 'alpinejs';
 import reportForm from './report-form';
+import reportMap from './report-map';
 
 Alpine.data('reportForm', reportForm);
+Alpine.data('reportMap', reportMap);
 window.Alpine = Alpine;
 Alpine.start();
 

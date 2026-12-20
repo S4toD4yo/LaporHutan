@@ -38,7 +38,7 @@
         </div>
 
         <div class="home-hero-buttons">
-            <a href="{{ url('/peta') }}" class="button button-light">
+            <a href="{{ route('peta') }}" class="button button-light">
                 <i class="ph ph-map-trifold" aria-hidden="true"></i>
                 <span>Lihat Peta</span>
             </a>

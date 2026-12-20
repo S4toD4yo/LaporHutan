@@ -9,7 +9,10 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-{{-- Halaman dengan @section('focus') (form laporan, konfirmasi) tampil tanpa footer & bottom nav --}}
+{{--
+    @section('focus')       -> tanpa footer & bottom nav (form laporan, konfirmasi, masuk/daftar)
+    @section('tanpa-footer') -> tanpa footer, bottom nav tetap ada (peta layar penuh)
+--}}
 <body @class(['page-focus' => View::hasSection('focus')])>
     <x-navbar />
 
@@ -18,7 +21,9 @@
     </main>
 
     @sectionMissing('focus')
-        <x-footer />
+        @sectionMissing('tanpa-footer')
+            <x-footer />
+        @endif
 
         <x-bottom-nav />
     @endif

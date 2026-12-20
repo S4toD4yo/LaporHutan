@@ -5,9 +5,11 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LokasiController;
+use App\Http\Controllers\PetaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/peta', PetaController::class)->name('peta');
 
 // Masuk & daftar: hanya untuk tamu. Percobaan dibatasi untuk mencegah tebak-tebakan kata sandi.
 Route::middleware('guest')->group(function () {

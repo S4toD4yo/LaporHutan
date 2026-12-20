@@ -19,7 +19,7 @@
                 Laporan
             </a>
 
-            <a href="{{ url('/peta') }}" @class(['navbar-link', 'active' => request()->is('peta*')])>
+            <a href="{{ route('peta') }}" @class(['navbar-link', 'active' => request()->is('peta*')])>
                 Peta
             </a>
         </div>

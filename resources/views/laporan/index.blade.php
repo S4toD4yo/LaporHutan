@@ -36,7 +36,13 @@
         @forelse ($laporan as $report)
             <x-report-card :report="$report" />
         @empty
-            <p class="sp laporan-empty">Belum ada laporan yang cocok dengan pencarianmu.</p>
+            <p class="sp laporan-empty">
+                @if ($pencarian !== '' || $kategoriAktif)
+                    Belum ada laporan yang cocok dengan pencarianmu.
+                @else
+                    Belum ada laporan. Jadilah yang pertama melapor.
+                @endif
+            </p>
         @endforelse
 
         @if ($laporan->hasPages())

@@ -3,7 +3,7 @@
     $items = [
         ['url' => url('/'), 'match' => '/', 'icon' => 'house', 'label' => 'Beranda'],
         ['url' => route('laporan.index'), 'match' => 'laporan*', 'icon' => 'newspaper', 'label' => 'Laporan'],
-        ['url' => url('/peta'), 'match' => 'peta*', 'icon' => 'map-trifold', 'label' => 'Peta'],
+        ['url' => route('peta'), 'match' => 'peta*', 'icon' => 'map-trifold', 'label' => 'Peta'],
     ];
 @endphp
 

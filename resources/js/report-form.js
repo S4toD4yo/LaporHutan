@@ -1,3 +1,5 @@
+import { loadLeaflet, TILE_URL, TILE_OPTIONS } from './leaflet';
+
 // Form laporan 2 langkah (Alpine component "reportForm").
 // Langkah 1: isi data. Langkah 2: tinjau, centang pernyataan, kirim.
 // Semua data dikirim sekaligus dalam satu POST multipart di langkah 2.
@@ -6,15 +8,7 @@ const MAX_PHOTOS = 5;
 const MAX_SIDE = 1600; // px, sisi terpanjang foto setelah dikecilkan
 const JPEG_QUALITY = 0.82;
 const DEFAULT_CENTER = [-2.2096, 113.9213]; // Palangka Raya
-const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
-// Leaflet dimuat hanya saat dibutuhkan, jadi halaman lain tidak ikut berat.
-let leafletPromise;
-function loadLeaflet() {
-    leafletPromise ??= Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]).then(([m]) => m.default);
-    return leafletPromise;
-}
 
 // Foto kamera HP bisa 3-8 MB, sedangkan PHP bawaan menolak file > 2 MB.
 // Jadi foto dikecilkan dulu di browser: maks 1600px, JPEG.
@@ -108,7 +102,7 @@ export default (config) => ({
         const start = this.latitude !== null ? [this.latitude, this.longitude] : DEFAULT_CENTER;
 
         this.map = L.map(this.$refs.map, { zoomControl: false, attributionControl: true }).setView(start, this.latitude !== null ? 16 : 12);
-        L.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTRIBUTION }).addTo(this.map);
+        L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(this.map);
 
         // Pin selalu di tengah peta; pengguna menggeser peta, bukan pin.
         this.map.on('dragstart zoomstart', () => (this.userMovedMap = true));
@@ -230,7 +224,7 @@ export default (config) => ({
                 zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false,
                 doubleClickZoom: false, boxZoom: false, keyboard: false,
             });
-            L.tileLayer(TILE_URL, { maxZoom: 19, attribution: TILE_ATTRIBUTION }).addTo(this.reviewMap);
+            L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(this.reviewMap);
         }
         this.reviewMap.invalidateSize();
         this.reviewMap.setView(point, 16);

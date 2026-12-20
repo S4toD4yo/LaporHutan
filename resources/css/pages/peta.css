@@ -1,0 +1,187 @@
+/* Halaman Peta: peta layar penuh, filter mengambang, pop-up laporan. Nilai dari Figma (frame Mobile "Maps"). */
+
+.peta {
+    position: relative;
+    /* Leaflet memakai z-index 400-1000; isolate supaya tidak menembus bottom nav */
+    isolation: isolate;
+    height: calc(100vh - 121px);
+    height: calc(100dvh - 121px); /* tinggi layar dikurangi bottom nav */
+    overflow: hidden;
+}
+
+.peta-map {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #D9D9D9;
+}
+
+/* Filter di atas peta (mengikuti .filter-chips, tapi mengambang) */
+.peta-filter {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    left: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 0 16px 8px;
+}
+
+.peta-filter .filter-chip {
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* Tombol lokasi saya; di atas tulisan atribusi OpenStreetMap */
+.peta-locate {
+    position: absolute;
+    right: 16px;
+    bottom: 40px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 24px;
+    box-shadow: var(--shadow);
+}
+
+.peta-locate .ph-spinner {
+    animation: spin 1s linear infinite;
+}
+
+.peta-toast {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    z-index: 20;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--text);
+    color: var(--background);
+    text-align: center;
+    transform: translateX(-50%);
+}
+
+/* ===== Pin laporan ===== */
+
+.map-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--category-color);
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--category-color);
+    font-size: 20px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.map-marker.is-selected {
+    background: var(--category-color);
+    color: var(--background);
+    transform: scale(1.25);
+}
+
+/* ===== Pop-up laporan ===== */
+
+.peta-sheet {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    z-index: 20;
+    border: var(--border);
+}
+
+.peta-sheet-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.peta-sheet-info {
+    display: flex;
+    gap: 8px;
+}
+
+.peta-sheet-photo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #E3E3E3;
+    color: rgb(52 52 52 / 0.2);
+    font-size: 40px;
+}
+
+.peta-sheet-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.peta-sheet-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.peta-sheet-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.peta-sheet-badges .category-chip {
+    box-shadow: none;
+}
+
+.peta-sheet-title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.peta-sheet-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.peta-sheet .button {
+    flex: none;
+    margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+    .peta {
+        height: calc(100vh - 109px); /* tinggi layar dikurangi navbar desktop */
+    }
+
+    .peta-sheet {
+        right: auto;
+        width: 380px;
+    }
+}

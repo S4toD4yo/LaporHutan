@@ -49,7 +49,7 @@
             <section class="detail-section">
                 <div class="detail-heading">
                     <h2 class="h3">Lokasi Kejadian</h2>
-                    <a href="{{ url('/peta').'?'.http_build_query(['lat' => $laporan->latitude, 'lng' => $laporan->longitude]) }}" class="link-arrow">
+                    <a href="{{ route('peta', ['laporan' => $laporan->code]) }}" class="link-arrow">
                         Buka di Peta <i class="ph ph-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>

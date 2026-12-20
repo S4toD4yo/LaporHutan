@@ -1,0 +1,181 @@
+/* Beranda. Mobile dulu (frame Figma 412px), desktop menyusul. */
+
+/* Hero hijau. Tingginya 368px di desain; kartu status menumpuk 32px di atasnya. */
+.home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px 16px 48px;
+    background: linear-gradient(180deg, var(--primary) 0%, #0D4D25 100%);
+    color: var(--background);
+}
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 45px;
+}
+
+.logo-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--background);
+    text-decoration: none;
+}
+
+.logo-white-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--primary);
+}
+
+.logo-white-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.logo-white-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.0125em;
+}
+
+.home-signin {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--background);
+    border-radius: 16px;
+    background: rgb(248 248 255 / 0.08);
+    color: var(--background);
+    font-size: 18px;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.home-signin i {
+    font-size: 24px;
+}
+
+.home-hero-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-hero-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* Isi halaman */
+.home-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: -32px;
+    padding: 0 16px;
+}
+
+.home-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.home-alert-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.home-alert-heading h2 {
+    flex: 1;
+}
+
+.home-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.home-stat {
+    gap: 0;
+    border: var(--border);
+}
+
+.home-stat-handled strong { color: var(--accent); }
+.home-stat-finished strong { color: var(--primary); }
+
+.home-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.home-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.home-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.home-see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 18px;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.home-see-all i {
+    font-size: 24px;
+}
+
+.home-reports {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.home-empty {
+    padding: 24px 0;
+    text-align: center;
+}
+
+/* Desktop: header mobile diganti navbar atas */
+@media (min-width: 768px) {
+    .home-header {
+        display: none;
+    }
+}

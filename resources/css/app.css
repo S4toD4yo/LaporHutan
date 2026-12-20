@@ -1,9 +1,60 @@
 @import 'tailwindcss';
 
+@import "./components.css";
+@import "./pages/navbar.css";
+@import "./pages/home.css";
+@import "./pages/reports.css";
+@import "./pages/reportForm.css";
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Warna dari design system LaporHutan */
+:root {
+    --background: #F8F8FF;
+    --primary: #15803D;
+    --accent: #EA580C;
+    --text: #343434;
+    --danger: #D11F7D;
+    --information: #2B55F7;
+
+    /* Border dan bayangan kartu: #343434 dengan opacity 8% / 16% */
+    --border: 1px solid rgb(52 52 52 / 0.08);
+    --shadow: 0 4px 16px rgb(52 52 52 / 0.16);
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* Ruang untuk bottom nav yang menempel di bawah layar (mobile) */
+@media (max-width: 767px) {
+    body {
+        padding-bottom: 121px;
+    }
+}
+
+/*
+ * Typography. Nilai default untuk mobile, nilai desktop mulai 768px.
+ * Letter spacing persen di Figma = persen dari font size, jadi ditulis dalam em.
+ * Pakai tag h1/h2/h3/p langsung, atau class .h1 .h2 .h3 .p .sp
+ * kalau tampilannya harus beda dari tag aslinya.
+ */
+h1, .h1 { font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: 0.0075em; }
+h2, .h2 { font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: 0.01em; }
+h3, .h3 { font-size: 20px; font-weight: 500; line-height: 1.4; letter-spacing: 0.0125em; }
+p, .p   { font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: 0.015em; }
+.sp     { font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0.015em; }
+
+@media (min-width: 768px) {
+    h1, .h1 { font-size: 56px; }
+    h2, .h2 { font-size: 44px; }
+    h3, .h3 { font-size: 32px; }
+    p, .p   { font-size: 24px; }
+    .sp     { font-size: 18px; }
 }

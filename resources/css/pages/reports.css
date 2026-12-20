@@ -1,0 +1,85 @@
+/* Kartu laporan. Dipakai di Beranda (Laporan Terbaru) dan halaman Laporan. */
+
+.report-card {
+    overflow: hidden;
+    background: var(--background);
+    border: var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.report-card-thumbnail {
+    position: relative;
+    aspect-ratio: 378 / 242;
+    background: #E3E3E3;
+}
+
+.report-card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.report-card-category {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+}
+
+.report-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.report-card-meta,
+.report-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.report-card-time,
+.report-card-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.report-card-time i,
+.report-card-location i {
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.report-card-title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.report-card-divider {
+    border: 0;
+    border-top: 1px solid rgb(52 52 52 / 0.16);
+}
+
+.report-card-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.report-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--primary);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.report-card-link i {
+    font-size: 16px;
+}

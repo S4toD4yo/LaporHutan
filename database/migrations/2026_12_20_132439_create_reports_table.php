@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
+            $table->string('code', 20)->unique(); // LH-ddmmyy-nnn, dibuat otomatis di model
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('category', 20);   // App\Enums\ReportCategory
             $table->string('title', 150);

@@ -11,15 +11,15 @@
 
         {{-- Navigation --}}
         <div class="navbar-links">
-            <a href="{{ url('/') }}" class="navbar-link active">
+            <a href="{{ url('/') }}" @class(['navbar-link', 'active' => request()->is('/')])>
                 Beranda
             </a>
 
-            <a href="{{ url('/reports') }}" class="navbar-link">
+            <a href="{{ route('laporan.index') }}" @class(['navbar-link', 'active' => request()->is('laporan*')])>
                 Laporan
             </a>
 
-            <a href="{{ url('/maps') }}" class="navbar-link">
+            <a href="{{ url('/peta') }}" @class(['navbar-link', 'active' => request()->is('peta*')])>
                 Peta
             </a>
         </div>
@@ -27,9 +27,9 @@
         {{-- Action Buttons --}}
         <div class="navbar-actions">
 
-            <a href="{{ url('/reports/create') }}" class="navbar-button navbar-button-accent">
+            <a href="{{ url('/laporan/buat') }}" class="navbar-button navbar-button-accent">
                 <span class="navbar-button-icon">
-                    <i class="icon-report"></i>
+                    <i class="ph ph-plus"></i>
                 </span>
                 <span>Buat Laporan</span>
             </a>

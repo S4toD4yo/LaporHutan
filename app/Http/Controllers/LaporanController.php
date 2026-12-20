@@ -2,35 +2,45 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\Laporan\LaporanDummy;
+use App\Enums\ReportCategory;
+use App\Models\Report;
+use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class LaporanController extends Controller
 {
-    // Sementara: ganti LaporanDummy dengan query Eloquent
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        $kategori = $request->query('kategori');
-        if (! array_key_exists((string) $kategori, config('laporan.kategori'))) {
-            $kategori = null;
-        }
-
+        $kategori = ReportCategory::tryFrom((string) $request->query('kategori'));
         $pencarian = trim((string) $request->query('q'));
 
+        $laporan = Report::query()
+            ->with(['user', 'thumbnail'])
+            ->when($kategori, fn (Builder $q) => $q->where('category', $kategori))
+            ->when($pencarian !== '', function (Builder $q) use ($pencarian) {
+                $q->where(function (Builder $q) use ($pencarian) {
+                    foreach (['title', 'city', 'province', 'address'] as $kolom) {
+                        $q->orWhere($kolom, 'like', '%'.$pencarian.'%');
+                    }
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
         return view('laporan.index', [
-            'laporan' => LaporanDummy::cari($pencarian, $kategori),
-            'total' => LaporanDummy::total(),
+            'laporan' => $laporan,
+            'kategoriList' => ReportCategory::cases(),
             'kategoriAktif' => $kategori,
             'pencarian' => $pencarian,
         ]);
     }
 
-    public function show(string $kode)
+    public function show(Report $laporan): View
     {
-        $laporan = LaporanDummy::temukan($kode);
+        $laporan->load(['user', 'photos', 'updates']);
 
-        abort_if($laporan === null, 404);
-
-        return view('laporan.show', compact('laporan'));
+        return view('laporan.show', ['laporan' => $laporan]);
     }
 }

@@ -4,6 +4,8 @@
     <div class="report-card-thumbnail">
         @if ($report->thumbnail)
             <img src="{{ $report->thumbnail->url() }}" alt="Foto laporan: {{ $report->title }}" loading="lazy">
+        @else
+            <i class="ph ph-image report-card-no-photo" aria-hidden="true"></i>
         @endif
         <x-category-chip :category="$report->category" class="report-card-category" />
     </div>
@@ -25,14 +27,15 @@
             </span>
         </div>
 
-        <hr class="report-card-divider">
+        <hr class="divider">
 
         <div class="report-card-footer">
             <span class="report-card-author">
                 <span class="avatar" aria-hidden="true">{{ $report->user->initials() }}</span>
                 <span class="sp">{{ $report->user->name }}</span>
             </span>
-            <a href="{{ url('/reports/'.$report->id) }}" class="report-card-link sp">
+            {{-- Link ini menutupi seluruh kartu (lihat .report-card-link::after) --}}
+            <a href="{{ route('laporan.show', $report) }}" class="report-card-link sp">
                 Lihat Detail <i class="ph ph-caret-right" aria-hidden="true"></i>
             </a>
         </div>

@@ -1,6 +1,9 @@
-/* Kartu laporan. Dipakai di Beranda (Laporan Terbaru) dan halaman Laporan. */
+/* Halaman Laporan & Detail Laporan, plus kartu laporan (juga dipakai di Beranda). */
+
+/* ===== Kartu laporan ===== */
 
 .report-card {
+    position: relative;
     overflow: hidden;
     background: var(--background);
     border: var(--border);
@@ -10,6 +13,9 @@
 
 .report-card-thumbnail {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     aspect-ratio: 378 / 242;
     background: #E3E3E3;
 }
@@ -18,6 +24,11 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.report-card-no-photo {
+    font-size: 48px;
+    color: rgb(52 52 52 / 0.2);
 }
 
 .report-card-category {
@@ -60,11 +71,6 @@
     gap: 8px;
 }
 
-.report-card-divider {
-    border: 0;
-    border-top: 1px solid rgb(52 52 52 / 0.16);
-}
-
 .report-card-author {
     display: inline-flex;
     align-items: center;
@@ -80,6 +86,163 @@
     white-space: nowrap;
 }
 
+/* Seluruh kartu bisa diketuk, bukan cuma tulisan "Lihat Detail" */
+.report-card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
 .report-card-link i {
     font-size: 16px;
+}
+
+/* ===== Halaman Laporan ===== */
+
+.laporan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.laporan-summary,
+.laporan-empty {
+    text-align: center;
+}
+
+.laporan-empty {
+    padding: 48px 0;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* ===== Detail Laporan ===== */
+
+.detail-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    background: #E3E3E3;
+    font-size: 64px;
+    color: rgb(52 52 52 / 0.2);
+}
+
+.detail-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.detail-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-section:first-child {
+    gap: 16px;
+}
+
+.detail-badges,
+.detail-reporter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.detail-map {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    border-radius: 8px;
+    background: #E3E3E3;
+    font-size: 48px;
+    color: rgb(52 52 52 / 0.2);
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.detail-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.detail-address strong {
+    font-weight: 700;
+}
+
+/* Perkembangan laporan: warna judul menunjukkan tahap */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.timeline-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.timeline-heading .sp {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.timeline-title {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.timeline-done .timeline-title { color: var(--primary); }
+.timeline-current .timeline-title { color: var(--accent); }
+.timeline-pending .timeline-title { color: var(--text); }
+.timeline-danger .timeline-title { color: var(--danger); }
+
+/* ===== Layar lebar (sementara, sampai desain desktop dikerjakan) ===== */
+
+@media (min-width: 768px) {
+    .laporan-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    .laporan-summary,
+    .laporan-empty,
+    .pagination {
+        grid-column: 1 / -1;
+    }
+
+    .detail {
+        max-width: 720px;
+        margin: 0 auto;
+    }
 }

@@ -31,11 +31,11 @@
         </div>
 
         <div class="home-hero-buttons">
-            <a href="{{ url('/maps') }}" class="button button-light">
+            <a href="{{ url('/peta') }}" class="button button-light">
                 <i class="ph ph-map-trifold" aria-hidden="true"></i>
                 <span>Lihat Peta</span>
             </a>
-            <a href="{{ url('/reports/create') }}" class="button button-accent">
+            <a href="{{ url('/laporan/buat') }}" class="button button-accent">
                 <i class="ph ph-plus" aria-hidden="true"></i>
                 <span>Buat Laporan</span>
             </a>
@@ -104,7 +104,7 @@
         <section class="home-section">
             <div class="home-section-heading">
                 <h2 class="h3">Laporan Terbaru</h2>
-                <a href="{{ url('/reports') }}" class="home-see-all">
+                <a href="{{ route('laporan.index') }}" class="link-arrow">
                     Lihat Semua <i class="ph ph-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>

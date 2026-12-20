@@ -2,8 +2,8 @@
 @php
     $items = [
         ['url' => url('/'), 'match' => '/', 'icon' => 'house', 'label' => 'Beranda'],
-        ['url' => url('/reports'), 'match' => 'reports*', 'icon' => 'newspaper', 'label' => 'Laporan'],
-        ['url' => url('/maps'), 'match' => 'maps*', 'icon' => 'map-trifold', 'label' => 'Peta'],
+        ['url' => route('laporan.index'), 'match' => 'laporan*', 'icon' => 'newspaper', 'label' => 'Laporan'],
+        ['url' => url('/peta'), 'match' => 'peta*', 'icon' => 'map-trifold', 'label' => 'Peta'],
     ];
 @endphp
 

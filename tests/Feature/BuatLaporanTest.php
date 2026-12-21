@@ -72,6 +72,32 @@ test('laporan tersimpan lengkap dengan foto dan alamat dari server', function ()
     Storage::disk('public')->assertExists($laporan->photos->first()->path);
 });
 
+test('lokasi tidak wajib: laporan tanpa pin tetap tersimpan', function () {
+    Http::fake(); // tidak boleh ada panggilan geocoding sama sekali
+
+    $this->actingAs(User::factory()->create())
+        ->post(route('laporan.store'), laporanValid(['latitude' => null, 'longitude' => null]))
+        ->assertSessionHasNoErrors();
+
+    $laporan = Report::sole();
+    expect($laporan->latitude)->toBeNull()
+        ->and($laporan->address)->toBeNull()
+        ->and($laporan->city)->toBeNull();
+    Http::assertNothingSent();
+
+    $this->get(route('laporan.show', $laporan))->assertOk()->assertSee('Pelapor tidak mencantumkan lokasi.');
+    $this->get(route('laporan.index'))->assertOk()->assertSee('Lokasi tidak dicantumkan');
+    $this->get(route('peta'))->assertOk()->assertDontSee($laporan->code);
+});
+
+test('koordinat lokasi harus berpasangan', function () {
+    $this->actingAs(User::factory()->create())
+        ->post(route('laporan.store'), laporanValid(['longitude' => null]))
+        ->assertSessionHasErrors('longitude');
+
+    expect(Report::count())->toBe(0);
+});
+
 test('form ditolak kalau data belum lengkap', function () {
     $this->actingAs(User::factory()->create())
         ->post(route('laporan.store'), laporanValid([

@@ -14,6 +14,18 @@ enum ReportStatus: string
     case Finished = 'finished';
     case Hoax = 'hoax';
 
+    /** Urutan di alur normal (verifying = 0 ... finished = 3). Hoax di luar alur: null. */
+    public function step(): ?int
+    {
+        return match ($this) {
+            self::Verifying => 0,
+            self::Verified => 1,
+            self::Handled => 2,
+            self::Finished => 3,
+            self::Hoax => null,
+        };
+    }
+
     public function label(): string
     {
         return match ($this) {

@@ -114,6 +114,66 @@
     display: block;
 }
 
+/* Layar desktop sempit / tablet: ukuran Figma (1440px) dirapatkan supaya menu tidak bertumpuk. */
+@media (max-width: 1279px) {
+    .navbar-container {
+        padding: 0 32px;
+    }
+
+    .navbar-logo {
+        width: 180px;
+    }
+
+    .navbar-links {
+        gap: 24px;
+        margin-left: 32px;
+    }
+
+    .navbar-actions {
+        gap: 12px;
+        padding-left: 16px;
+    }
+
+    .navbar-button {
+        height: 46px;
+        padding: 0 16px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .navbar-container {
+        padding: 0 24px;
+    }
+
+    .navbar-logo {
+        width: 150px;
+    }
+
+    .navbar-links {
+        gap: 16px;
+        margin-left: 20px;
+    }
+
+    .navbar-link {
+        font-size: 16px;
+    }
+
+    /* "Buat Laporan" jadi tombol ikon saja */
+    .navbar-button-accent {
+        padding: 0 8px;
+    }
+
+    .navbar-button-accent span:last-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
 /* ===== Bottom navigation (mobile) ===== */
 
 .bottom-nav {

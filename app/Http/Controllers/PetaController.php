@@ -18,6 +18,7 @@ class PetaController extends Controller
     {
         $titik = Report::query()
             ->where('status', '!=', ReportStatus::Hoax)
+            ->whereNotNull('latitude') // laporan tanpa lokasi tidak punya titik di peta
             ->with('thumbnail')
             ->latest()
             ->get()

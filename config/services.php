@@ -35,6 +35,13 @@ return [
         'user_agent' => env('NOMINATIM_USER_AGENT', 'LaporHutan/1.0 (+https://github.com/S4toD4yo/LaporHutan)'),
     ],
 
+    // Akun admin yang dibuat oleh AdminSeeder. Isi di .env, jangan di kode.
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Admin LaporHutan'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

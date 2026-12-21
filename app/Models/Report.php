@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable(['category', 'title', 'description', 'address', 'city', 'province', 'latitude', 'longitude'])]
 class Report extends Model
@@ -63,6 +64,34 @@ class Report extends Model
     public function updates(): HasMany
     {
         return $this->hasMany(ReportUpdate::class)->orderBy('created_at');
+    }
+
+    /**
+     * Ubah status (oleh admin) dan catat di riwayat "Perkembangan Laporan".
+     * Kalau status dimundurkan, catatan tahap sesudahnya dihapus supaya timeline tetap urut;
+     * keluar dari Hoax menghapus catatan Hoax.
+     */
+    public function changeStatus(ReportStatus $status, ?string $note = null): void
+    {
+        DB::transaction(function () use ($status, $note) {
+            $dibuang = $status === ReportStatus::Hoax
+                ? [ReportStatus::Hoax->value]
+                : collect(ReportStatus::cases())
+                    ->filter(fn (ReportStatus $s) => $s->step() === null || $s->step() >= $status->step())
+                    ->map->value
+                    ->all();
+            ReportUpdate::where('report_id', $this->id)->whereIn('status', $dibuang)->delete();
+
+            // status sengaja tidak fillable (tidak boleh diisi dari form laporan), jadi pakai forceFill.
+            $this->forceFill(['status' => $status])->save();
+
+            // "Menunggu Verifikasi" tidak punya catatan: waktunya = waktu laporan dikirim.
+            if ($status !== ReportStatus::Verifying) {
+                $this->updates()->create(['status' => $status, 'note' => $note]);
+            }
+        });
+
+        $this->unsetRelation('updates');
     }
 
     /** Format waktu di UI: "13 Okt 2026, 16:15 WIB". */

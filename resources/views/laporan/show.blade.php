@@ -49,21 +49,29 @@
             <section class="detail-section">
                 <div class="detail-heading">
                     <h2 class="h3">Lokasi Kejadian</h2>
-                    <a href="{{ route('peta', ['laporan' => $laporan->code]) }}" class="link-arrow">
-                        Buka di Peta <i class="ph ph-arrow-right" aria-hidden="true"></i>
-                    </a>
+                    @if ($laporan->latitude !== null)
+                        <a href="{{ route('peta', ['laporan' => $laporan->code]) }}" class="link-arrow">
+                            Buka di Peta <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    @endif
                 </div>
 
-                {{-- TODO: ganti dengan peta Leaflet --}}
-                <div class="detail-map" data-lat="{{ $laporan->latitude }}" data-lng="{{ $laporan->longitude }}">
-                    <i class="ph ph-map-trifold" aria-hidden="true"></i>
-                </div>
+                @if ($laporan->latitude !== null)
+                    {{-- TODO: ganti dengan peta Leaflet --}}
+                    <div class="detail-map" data-lat="{{ $laporan->latitude }}" data-lng="{{ $laporan->longitude }}">
+                        <i class="ph ph-map-trifold" aria-hidden="true"></i>
+                    </div>
+                @endif
 
                 <div class="detail-address">
                     <span class="icon-box icon-box-primary"><i class="ph ph-map-pin" aria-hidden="true"></i></span>
                     <div>
-                        <p class="sp"><strong>{{ $laporan->address }}</strong></p>
-                        <p class="sp">{{ $laporan->latitude }}, {{ $laporan->longitude }}</p>
+                        @if ($laporan->latitude !== null)
+                            <p class="sp"><strong>{{ $laporan->address }}</strong></p>
+                            <p class="sp">{{ $laporan->latitude }}, {{ $laporan->longitude }}</p>
+                        @else
+                            <p class="sp">Pelapor tidak mencantumkan lokasi.</p>
+                        @endif
                     </div>
                 </div>
             </section>

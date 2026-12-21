@@ -146,6 +146,18 @@ export default (config) => ({
         this.lookupTimer = setTimeout(() => this.lookup(), 600);
     },
 
+    // Lokasi tidak wajib: kosongkan pin dan alamat.
+    clearLocation() {
+        clearTimeout(this.lookupTimer);
+        this.lookupController?.abort();
+        this.latitude = null;
+        this.longitude = null;
+        this.location = null;
+        this.locating = false;
+        this.locationError = '';
+        this.clearError('location');
+    },
+
     async lookup() {
         this.lookupController?.abort();
         this.lookupController = new AbortController();
@@ -171,6 +183,11 @@ export default (config) => ({
         this.locating = false;
     },
 
+    // Lokasi ikut dikirim hanya kalau pin dipasang DAN alamatnya ketemu.
+    get hasLocation() {
+        return this.latitude !== null && this.location !== null;
+    },
+
     get coordinates() {
         return this.latitude === null ? '' : `${this.latitude}, ${this.longitude}`;
     },
@@ -187,9 +204,9 @@ export default (config) => ({
         if (this.processingPhotos) errors.photos = 'Tunggu, foto sedang diproses.';
         else if (this.photos.length === 0) errors.photos = 'Tambahkan minimal 1 foto kejadian.';
         if (!this.category) errors.category = 'Pilih jenis masalah.';
-        if (this.latitude === null) errors.location = 'Geser peta atau ketuk tombol GPS untuk menentukan lokasi.';
-        else if (this.locating) errors.location = 'Tunggu, alamat sedang dicari.';
-        else if (!this.location) errors.location = this.locationError || 'Alamat lokasi belum ditemukan.';
+        // Lokasi tidak wajib. Kalau alamat pin tidak ketemu, laporan tetap lanjut tanpa lokasi
+        // (koordinat hanya dikirim kalau alamatnya ketemu, lihat hasLocation).
+        if (this.latitude !== null && this.locating) errors.location = 'Tunggu, alamat sedang dicari.';
         if (!this.title.trim()) errors.title = 'Judul laporan wajib diisi.';
         if (this.description.trim().length < 20) errors.description = 'Deskripsi minimal 20 karakter.';
         this.errors = errors;
@@ -213,6 +230,7 @@ export default (config) => ({
     },
 
     async initReviewMap() {
+        if (!this.hasLocation) return; // tanpa lokasi, peta pratinjau disembunyikan
         const L = await loadLeaflet();
         const point = [this.latitude, this.longitude];
         // Langkah 2 baru saja tampil; tunggu browser selesai menghitung ukurannya,

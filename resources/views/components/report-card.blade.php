@@ -23,7 +23,7 @@
             <h3 class="h3">{{ $report->title }}</h3>
             <span class="report-card-location sp">
                 <i class="ph ph-map-pin" aria-hidden="true"></i>
-                {{ $report->city }}, {{ $report->province }}
+                {{ $report->city ? $report->city.', '.$report->province : 'Lokasi tidak dicantumkan' }}
             </span>
         </div>
 

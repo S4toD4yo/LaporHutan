@@ -71,8 +71,8 @@
     <form method="POST" action="{{ route('laporan.store') }}" enctype="multipart/form-data" novalidate @submit="submit($event)">
         @csrf
         <input type="file" name="photos[]" multiple hidden x-ref="photoField">
-        <input type="hidden" name="latitude" :value="latitude">
-        <input type="hidden" name="longitude" :value="longitude">
+        <input type="hidden" name="latitude" :value="hasLocation ? latitude : ''">
+        <input type="hidden" name="longitude" :value="hasLocation ? longitude : ''">
 
         {{-- ================= LANGKAH 1: ISI DATA ================= --}}
         <div class="form-content" x-show="step === 1">
@@ -135,8 +135,8 @@
             {{-- Lokasi --}}
             <section class="card form-card" :class="{ 'is-invalid': errors.location }">
                 <div class="form-card-heading">
-                    <h2 class="p">Lokasi Kejadian*</h2>
-                    <p class="sp">Geser peta untuk menyesuaikan titik kejadian.</p>
+                    <h2 class="p">Lokasi Kejadian</h2>
+                    <p class="sp">Opsional. Geser peta untuk menyesuaikan titik kejadian.</p>
                 </div>
 
                 <div class="map-picker">
@@ -157,8 +157,12 @@
                                 <p class="sp" x-text="coordinates"></p>
                             </div>
                         </template>
-                        <p class="sp" x-show="!locating && !location && latitude === null && !errors.location">Geser peta atau ketuk tombol GPS untuk menentukan lokasi.</p>
+                        <p class="sp" x-show="!locating && !location && latitude === null && !errors.location">Lokasi belum dipilih. Geser peta atau ketuk tombol GPS, atau lewati bagian ini.</p>
                         <p class="sp field-error" x-show="!locating && locationError" x-text="locationError" x-cloak></p>
+                        <p class="sp" x-show="!locating && locationError" x-cloak>Laporan tetap bisa dikirim tanpa lokasi.</p>
+                        <button type="button" class="sp map-picker-clear" x-show="latitude !== null" x-cloak @click="clearLocation()">
+                            <i class="ph ph-x" aria-hidden="true"></i> Hapus lokasi
+                        </button>
                     </div>
                 </div>
 
@@ -231,11 +235,12 @@
 
                 <div class="review-item">
                     <p class="sp review-label">Lokasi</p>
-                    <div>
+                    <div x-show="hasLocation">
                         <p class="sp"><strong x-text="location?.address"></strong></p>
                         <p class="sp" x-text="coordinates"></p>
                     </div>
-                    <div class="map-picker map-preview">
+                    <p class="sp" x-show="!hasLocation" x-cloak>Tidak dicantumkan</p>
+                    <div class="map-picker map-preview" x-show="hasLocation">
                         <div class="map-picker-map" x-ref="reviewMap"></div>
                         <i class="ph-fill ph-map-pin map-picker-pin" aria-hidden="true"></i>
                     </div>

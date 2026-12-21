@@ -22,6 +22,12 @@
             <a href="{{ route('peta') }}" @class(['navbar-link', 'active' => request()->is('peta*')])>
                 Peta
             </a>
+
+            @if (auth()->user()?->isAdmin())
+                <a href="{{ route('admin.index') }}" @class(['navbar-link', 'active' => request()->is('admin*')])>
+                    Admin
+                </a>
+            @endif
         </div>
 
         {{-- Action Buttons --}}

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\LaporanController as AdminLaporanController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
@@ -39,3 +40,10 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/laporan/{laporan}', [LaporanController::class, 'show'])->name('laporan.show');
+
+// Panel admin: verifikasi laporan dan atur statusnya.
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminLaporanController::class, 'index'])->name('index');
+    Route::get('/laporan/{laporan}', [AdminLaporanController::class, 'show'])->name('laporan.show');
+    Route::patch('/laporan/{laporan}/status', [AdminLaporanController::class, 'updateStatus'])->name('laporan.status');
+});

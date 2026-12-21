@@ -29,7 +29,8 @@ class LoginController extends Controller
         $request->session()->regenerate();
 
         // Kembali ke halaman yang tadi diminta (misal form laporan), kalau ada.
-        return redirect()->intended(route('home'));
+        // Admin langsung ke panel admin.
+        return redirect()->intended($request->user()->isAdmin() ? route('admin.index') : route('home'));
     }
 
     public function destroy(Request $request): RedirectResponse

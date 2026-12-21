@@ -19,5 +19,10 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Akun admin dari .env (ADMIN_EMAIL / ADMIN_PASSWORD), kalau sudah diisi.
+        if (config('services.admin.email') && config('services.admin.password')) {
+            $this->call(AdminSeeder::class);
+        }
     }
 }

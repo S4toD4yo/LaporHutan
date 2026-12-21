@@ -69,7 +69,9 @@ class Geocoder
         $parts = $data['address'] ?? [];
         $city = $parts['city'] ?? $parts['town'] ?? $parts['county'] ?? $parts['municipality']
             ?? $parts['regency'] ?? $parts['village'] ?? null;
-        $province = $parts['state'] ?? $parts['region'] ?? null;
+        // Jakarta tidak punya field "state" di Nominatim, hanya kode ISO "ID-JK".
+        $province = $parts['state'] ?? $parts['region']
+            ?? (($parts['ISO3166-2-lvl4'] ?? null) === 'ID-JK' ? 'DKI Jakarta' : null);
 
         if ($city === null || $province === null) {
             return null;

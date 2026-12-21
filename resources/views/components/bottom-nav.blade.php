@@ -5,6 +5,9 @@
         ['url' => route('laporan.index'), 'match' => 'laporan*', 'icon' => 'newspaper', 'label' => 'Laporan'],
         ['url' => route('peta'), 'match' => 'peta*', 'icon' => 'map-trifold', 'label' => 'Peta'],
     ];
+    if (auth()->user()?->isAdmin()) {
+        $items[] = ['url' => route('admin.index'), 'match' => 'admin*', 'icon' => 'shield-check', 'label' => 'Admin'];
+    }
 @endphp
 
 <nav class="bottom-nav" aria-label="Navigasi utama">

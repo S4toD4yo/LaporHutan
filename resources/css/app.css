@@ -7,6 +7,7 @@
 @import "./pages/reportForm.css";
 @import "./pages/auth.css";
 @import "./pages/peta.css";
+@import "./pages/admin.css";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';

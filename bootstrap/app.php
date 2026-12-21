@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // pengguna yang sudah login dan membuka /masuk atau /daftar dikembalikan ke Beranda.
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));
+
+        $middleware->alias([
+            'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

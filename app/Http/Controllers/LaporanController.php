@@ -63,12 +63,17 @@ class LaporanController extends Controller
     {
         $data = $request->validated();
 
-        // Alamat dihitung ulang di server dari koordinat, tidak dipercaya dari browser.
-        $lokasi = $geocoder->reverse((float) $data['latitude'], (float) $data['longitude']);
-        if ($lokasi === null) {
-            throw ValidationException::withMessages([
-                'latitude' => 'Alamat lokasi belum bisa ditentukan. Periksa koneksi lalu coba kirim lagi.',
-            ]);
+        // Lokasi tidak wajib. Kalau pin dipasang, alamat dihitung ulang di server
+        // dari koordinat (tidak dipercaya dari browser) dan harus ditemukan.
+        $lokasi = ['latitude' => null, 'longitude' => null, 'address' => null, 'city' => null, 'province' => null];
+        if (isset($data['latitude'], $data['longitude'])) {
+            $alamat = $geocoder->reverse((float) $data['latitude'], (float) $data['longitude']);
+            if ($alamat === null) {
+                throw ValidationException::withMessages([
+                    'latitude' => 'Alamat lokasi belum bisa ditentukan. Coba kirim lagi, atau hapus lokasi.',
+                ]);
+            }
+            $lokasi = ['latitude' => $data['latitude'], 'longitude' => $data['longitude'], ...$alamat];
         }
 
         $disimpan = [];
@@ -79,8 +84,6 @@ class LaporanController extends Controller
                     'category' => $data['category'],
                     'title' => $data['title'],
                     'description' => $data['description'],
-                    'latitude' => $data['latitude'],
-                    'longitude' => $data['longitude'],
                     ...$lokasi,
                 ]);
 

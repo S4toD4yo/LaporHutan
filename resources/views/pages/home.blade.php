@@ -16,6 +16,11 @@
                     <div class="account-menu-panel" x-show="open" x-cloak x-transition.opacity>
                         <p class="sp"><strong>{{ auth()->user()->name }}</strong></p>
                         <p class="sp account-menu-email">{{ auth()->user()->email }}</p>
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.index') }}" class="account-menu-logout sp">
+                                <i class="ph ph-shield-check" aria-hidden="true"></i> Panel Admin
+                            </a>
+                        @endif
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="account-menu-logout sp">

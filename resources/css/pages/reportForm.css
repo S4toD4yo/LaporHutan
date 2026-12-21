@@ -261,6 +261,19 @@
     height: 128px;
 }
 
+/* Lokasi tidak wajib: pin yang sudah dipasang bisa dibatalkan. */
+.map-picker-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--danger);
+    cursor: pointer;
+}
+
 /* ===== Langkah 2: tinjau ===== */
 
 .review-card {
